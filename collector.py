@@ -13,6 +13,7 @@ import time
 import uuid
 
 import builder_research
+import game_ideas
 import learning
 import research
 from datetime import datetime, timedelta, timezone
@@ -230,6 +231,10 @@ def update_reports(directory, now):
         builder_research.report(directory, now, read_rows)
     except (OSError, ValueError, KeyError, TypeError, csv.Error):
         logging.exception("Builder research report could not refresh; will retry next run")
+    try:
+        game_ideas.publish(directory, now, read_rows)
+    except (OSError, ValueError, KeyError, TypeError, csv.Error):
+        logging.exception("Game idea pool could not refresh; will retry next run")
 
 
 def collect(output_dir, run_id):
